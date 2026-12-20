@@ -1,0 +1,7 @@
+#!/bin/sh
+# Asks sample-app for its greeting, and passes it on. sample-app has to allow this in its delivery.yaml.
+if answer=$(wget -q -T 5 -O - "$SAMPLE_APP_URL/?name=second-app" 2>/dev/null); then
+  printf 'Content-Type: text/plain\r\n\r\nsample-app says: %s\n' "$answer"
+else
+  printf 'Status: 502 Bad Gateway\r\nContent-Type: text/plain\r\n\r\nsample-app did not answer\n'
+fi
