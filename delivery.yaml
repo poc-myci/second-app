@@ -3,3 +3,8 @@ checks:
     image: busybox:1.37
     run: grep -q healthy health
 smoke: { port: 8080, path: /health }
+access: { public: true }
+runtime:
+  env: # sample-app names this app as a caller
+    dev: { SAMPLE_APP_URL: "http://sample-app.sample-app-dev:8080" }
+    staging: { SAMPLE_APP_URL: "http://sample-app.sample-app-staging:8080" }
